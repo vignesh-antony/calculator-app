@@ -54,10 +54,10 @@ export const performOperation = (
                 return 0;
             }
         }
-    } catch (error: any) {
-        console.warn(
-            `Error occured while performing operation -> ${error.message}`
-        );
+    } catch (error: unknown) {
+        const message =
+            error instanceof Error ? error.message : "Unknown error occurred";
+        console.warn(`Error occured while performing operation -> ${message}`);
     }
 };
 
@@ -98,8 +98,13 @@ export const evaluateExpression = (
             secondNumber,
             operator as OPERATORS
         );
-        if (result !== null && result !== undefined)
-            isHigherOperation ? numbers.push(result) : numbers.unshift(result);
+        if (result !== null && result !== undefined) {
+            if (isHigherOperation) {
+                numbers.push(result);
+            } else {
+                numbers.unshift(result);
+            }
+        }
     };
 
     const performHigherOperations = () => {
